@@ -1,0 +1,160 @@
+# Orchestrateur CI stable : check → compile (vscode.tar.gz) → builds en parallèle.
+# Jobs détaillés dans stable-*.yml (workflow_call). Un seul compile par exécution.
+name: stable
+
+# Évite deux runs qui bumpent 1.5.0 puis 1.6.0 et répartissent les assets sur deux releases.
+concurrency:
+  group: stable-release-${{ github.repository }}
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_version:
+        type: boolean
+        description: Force update version
+      increment_version:
+        type: boolean
+        description: Increment voidVersion (patch only) before release
+        default: true
+      increment_minor:
+        type: boolean
+        description: Increment voidVersion minor instead of patch (resets patch to 0). Implies increment_version.
+        default: false
+  repository_dispatch:
+    types: [stable]
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - '**/*.md'
+      - 'upstream/*.json'
+  pull_request:
+    branches: [main, master]
+    paths-ignore:
+      - '**/*.md'
+
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+  APP_NAME: BharatCode Studio
+  ASSETS_REPOSITORY: BharatCode-ai/bharatcode-studio
+  BINARY_NAME: bharatcode-studio
+  DISABLE_UPDATE: 'no'
+  GH_REPO_PATH: BharatCode-ai/bharatcode-studio
+  ORG_NAME: BharatCode-ai
+  VERSIONS_REPOSITORY: BharatCode-ai/bharatcode-studio
+  VSCODE_QUALITY: stable
+
+# Requis pour les workflows réutilisables qui publient sur la release (gh release upload).
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  check:
+    uses: ./.github/workflows/stable-check.yml
+    secrets: inherit
+
+  compile:
+    needs: [check]
+    uses: ./.github/workflows/stable-compile.yml
+    with:
+      MS_COMMIT: ${{ needs.check.outputs.MS_COMMIT }}
+      MS_TAG: ${{ needs.check.outputs.MS_TAG }}
+      RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
+      RELEASE_TITLE: ${{ needs.check.outputs.RELEASE_TITLE }}
+      VOID_VERSION: ${{ needs.check.outputs.VOID_VERSION }}
+      SHOULD_BUILD: ${{ needs.check.outputs.SHOULD_BUILD }}
+      SHOULD_DEPLOY: ${{ needs.check.outputs.SHOULD_DEPLOY }}
+    secrets: inherit
+
+  build_macos:
+    needs: [check, compile]
+    uses: ./.github/workflows/stable-macos.yml
+    with:
+      BUILD_SOURCEVERSION: ${{ needs.compile.outputs.BUILD_SOURCEVERSION }}
+      MS_COMMIT: ${{ needs.check.outputs.MS_COMMIT }}
+      MS_TAG: ${{ needs.check.outputs.MS_TAG }}
+      RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
+      RELEASE_TITLE: ${{ needs.check.outputs.RELEASE_TITLE }}
+      VOID_VERSION: ${{ needs.check.outputs.VOID_VERSION }}
+      SHOULD_BUILD: ${{ needs.check.outputs.SHOULD_BUILD }}
+      SHOULD_DEPLOY: ${{ needs.check.outputs.SHOULD_DEPLOY }}
+    secrets: inherit
+
+  build_linux:
+    needs: [check, compile]
+    uses: ./.github/workflows/stable-linux.yml
+    with:
+      BUILD_SOURCEVERSION: ${{ needs.compile.outputs.BUILD_SOURCEVERSION }}
+      MS_COMMIT: ${{ needs.check.outputs.MS_COMMIT }}
+      MS_TAG: ${{ needs.check.outputs.MS_TAG }}
+      RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
+      RELEASE_TITLE: ${{ needs.check.outputs.RELEASE_TITLE }}
+      VOID_VERSION: ${{ needs.check.outputs.VOID_VERSION }}
+      SHOULD_BUILD: ${{ needs.check.outputs.SHOULD_BUILD }}
+      SHOULD_DEPLOY: ${{ needs.check.outputs.SHOULD_DEPLOY }}
+    secrets: inherit
+
+  build_windows:
+    needs: [check, compile]
+    uses: ./.github/workflows/stable-windows.yml
+    with:
+      BUILD_SOURCEVERSION: ${{ needs.compile.outputs.BUILD_SOURCEVERSION }}
+      MS_COMMIT: ${{ needs.check.outputs.MS_COMMIT }}
+      MS_TAG: ${{ needs.check.outputs.MS_TAG }}
+      RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
+      RELEASE_TITLE: ${{ needs.check.outputs.RELEASE_TITLE }}
+      VOID_VERSION: ${{ needs.check.outputs.VOID_VERSION }}
+      SHOULD_BUILD: ${{ needs.check.outputs.SHOULD_BUILD }}
+      SHOULD_DEPLOY: ${{ needs.check.outputs.SHOULD_DEPLOY }}
+    secrets: inherit
+
+  reh_linux:
+    needs: [check, compile]
+    uses: ./.github/workflows/stable-reh-linux.yml
+    with:
+      BUILD_SOURCEVERSION: ${{ needs.compile.outputs.BUILD_SOURCEVERSION }}
+      MS_COMMIT: ${{ needs.check.outputs.MS_COMMIT }}
+      MS_TAG: ${{ needs.check.outputs.MS_TAG }}
+      RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
+      RELEASE_TITLE: ${{ needs.check.outputs.RELEASE_TITLE }}
+      VOID_VERSION: ${{ needs.check.outputs.VOID_VERSION }}
+      SHOULD_BUILD: ${{ needs.check.outputs.SHOULD_BUILD }}
+      SHOULD_DEPLOY: ${{ needs.check.outputs.SHOULD_DEPLOY }}
+    secrets: inherit
+
+  # Once every platform uploaded its files to the draft release and prepared its update manifests: publishes the
+  # release, then commits the manifests (publish_release.sh). Skipped when a build failed, so the release stays a
+  # draft: re-run the failed jobs, and this one runs after them.
+  publish:
+    needs: [check, build_macos, build_linux, build_windows, reh_linux]
+    if: needs.check.outputs.SHOULD_BUILD == 'yes' && needs.check.outputs.SHOULD_DEPLOY == 'yes'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Collect the update manifests
+        uses: actions/download-artifact@v8
+        with:
+          pattern: manifests-*
+          path: manifests
+          merge-multiple: true
+
+      - name: Publish the release and its update manifests
+        env:
+          STRONGER_GITHUB_TOKEN: ${{ secrets.STRONGER_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.STRONGER_GITHUB_TOKEN != '' && secrets.STRONGER_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
+          MANIFESTS_DIR: manifests
+        run: ./publish_release.sh
+
+      - name: Trigger Linux repository dispatch (APT, DNF, Pacman)
+        if: env.STRONGER_GITHUB_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.STRONGER_GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ needs.check.outputs.RELEASE_VERSION }}
+        run: |
+          gh api repos/BharatCode-ai/repositories-linux/dispatches \
+            -f event_type='publish_release' \
+            -f client_payload[version]="${RELEASE_VERSION}" || echo "Notice: repositories-linux dispatch skipped or repository not yet created"

@@ -1,0 +1,80 @@
+diff --git a/src/vs/workbench/browser/parts/banner/bannerPart.ts b/src/vs/workbench/browser/parts/banner/bannerPart.ts
+--- a/src/vs/workbench/browser/parts/banner/bannerPart.ts
++++ b/src/vs/workbench/browser/parts/banner/bannerPart.ts
+@@ -10,7 +10,7 @@
+ import { ActionBar } from '../../../../base/browser/ui/actionbar/actionbar.js';
+ import { InstantiationType, registerSingleton } from '../../../../platform/instantiation/common/extensions.js';
+ import { IInstantiationService, ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
+-import { IStorageService } from '../../../../platform/storage/common/storage.js';
++import { IStorageService, StorageScope } from '../../../../platform/storage/common/storage.js';
+ import { IThemeService } from '../../../../platform/theme/common/themeService.js';
+ import { ThemeIcon } from '../../../../base/common/themables.js';
+ import { Part } from '../../part.js';
+@@ -29,6 +29,7 @@
+ import { URI } from '../../../../base/common/uri.js';
+ import { widgetClose } from '../../../../platform/theme/common/iconRegistry.js';
+ import { BannerFocused } from '../../../common/contextkeys.js';
++import { INeverShowAgainOptions, NeverShowAgainScope } from '../../../../platform/notification/common/notification.js';
+ import { DisposableStore } from '../../../../base/common/lifecycle.js';
+ 
+ // Banner Part
+@@ -68,7 +69,7 @@
+ 	constructor(
+ 		@IThemeService themeService: IThemeService,
+ 		@IWorkbenchLayoutService layoutService: IWorkbenchLayoutService,
+-		@IStorageService storageService: IStorageService,
++		@IStorageService private readonly storageService: IStorageService,
+ 		@IContextKeyService private readonly contextKeyService: IContextKeyService,
+ 		@IInstantiationService private readonly instantiationService: IInstantiationService,
+ 		@IMarkdownRendererService private readonly markdownRendererService: IMarkdownRendererService,
+@@ -173,6 +174,11 @@
+ 	}
+ 
+ 	show(item: IBannerItem): void {
++		// If the user already picked to not show this banner again, don't show it
++		if (item.neverShowAgain && this.storageService.getBoolean(item.neverShowAgain.id, this.toStorageScope(item.neverShowAgain))) {
++			return;
++		}
++
+ 		this.items.delete(item.id);
+ 		this.items.set(item.id, item);
+ 		this.renderActiveItem();
+@@ -253,6 +259,19 @@
+ 		}
+ 	}
+ 
++	private toStorageScope(options: INeverShowAgainOptions): StorageScope {
++		switch (options.scope) {
++			case NeverShowAgainScope.APPLICATION:
++				return StorageScope.APPLICATION;
++			case NeverShowAgainScope.PROFILE:
++				return StorageScope.PROFILE;
++			case NeverShowAgainScope.WORKSPACE:
++				return StorageScope.WORKSPACE;
++			default:
++				return StorageScope.APPLICATION;
++		}
++	}
++
+ 	toJSON(): object {
+ 		return {
+ 			type: Parts.BANNER_PART
+diff --git a/src/vs/workbench/services/banner/browser/bannerService.ts b/src/vs/workbench/services/banner/browser/bannerService.ts
+--- a/src/vs/workbench/services/banner/browser/bannerService.ts
++++ b/src/vs/workbench/services/banner/browser/bannerService.ts
+@@ -8,6 +8,7 @@
+ import { createDecorator } from '../../../../platform/instantiation/common/instantiation.js';
+ import { ILinkDescriptor } from '../../../../platform/opener/browser/link.js';
+ import { ThemeIcon } from '../../../../base/common/themables.js';
++import { INeverShowAgainOptions } from '../../../../platform/notification/common/notification.js';
+ 
+ export interface IBannerItem {
+ 	readonly id: string;
+@@ -16,6 +17,7 @@
+ 	readonly actions?: ReadonlyArray<ILinkDescriptor>;
+ 	readonly ariaLabel?: string;
+ 	readonly onClose?: () => void;
++	readonly neverShowAgain?: INeverShowAgainOptions;
+ 	readonly closeLabel?: string;
+ 	/** Higher-priority banners are shown first. Equal priorities use the most recently shown item. */
+ 	readonly priority?: number;

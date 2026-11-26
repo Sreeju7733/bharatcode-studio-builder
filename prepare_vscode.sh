@@ -219,7 +219,7 @@ else
   setpath "product" "win32NameVersion" "BharatCode Studio"
   setpath "product" "win32RegValueName" "BharatCode Studio"
   setpath "product" "win32ShellNameShort" "K&odia"
-  # The AppIds are in BharatCode-ai/bharatcode-studio's product.json. Its installer (build/win32/code.iss) replaces the installs made
+  # The AppIds are in Sreeju7733/bharatcode-studio's product.json. Its installer (build/win32/code.iss) replaces the installs made
   # with Void's identifiers, up to 2.6.4, and expects their app to hold the "void" mutex
 fi
 

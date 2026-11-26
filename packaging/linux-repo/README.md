@@ -1,6 +1,6 @@
 # BharatCode Studio Linux Package Repositories
 
-This repository contains instructions and automated packaging pipelines for hosting signed `apt` (`.deb`) and `dnf`/`zypper` (`.rpm`) repositories for BharatCode Studio via `BharatCode-ai/repositories-linux`.
+This repository contains instructions and automated packaging pipelines for hosting signed `apt` (`.deb`) and `dnf`/`zypper` (`.rpm`) repositories for BharatCode Studio via `Sreeju7733/repositories-linux`.
 
 ## Installation Instructions
 
@@ -56,4 +56,4 @@ sudo pacman -Sy bharatcode-studio-bin
 
 ## Automated Dispatch Trigger
 
-On every stable release built by `bharatcode-studio-builder`, a `repository_dispatch` event is triggered towards `BharatCode-ai/repositories-linux` with the release version and asset URLs.
+On every stable release built by `bharatcode-studio-builder`, a `repository_dispatch` event is triggered towards `Sreeju7733/repositories-linux` with the release version and asset URLs.

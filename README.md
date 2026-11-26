@@ -10,7 +10,7 @@ Le chemin normal, c’est **GitHub Actions** (workflow `stable.yml`). Pour
 rejouer en local :
 
 ```bash
-git clone https://github.com/BharatCode-ai/bharatcode-studio-builder.git
+git clone https://github.com/Sreeju7733/bharatcode-studio-builder.git
 cd bharatcode-studio-builder
 nvm install   # Node 22.22.3, voir .nvmrc
 nvm use

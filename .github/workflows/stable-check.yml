@@ -21,12 +21,12 @@ on:
 env:
   ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
   APP_NAME: BharatCode Studio
-  ASSETS_REPOSITORY: BharatCode-ai/bharatcode-studio
+  ASSETS_REPOSITORY: Sreeju7733/bharatcode-studio
   BINARY_NAME: bharatcode-studio
   DISABLE_UPDATE: 'no'
-  GH_REPO_PATH: BharatCode-ai/bharatcode-studio
-  ORG_NAME: BharatCode-ai
-  VERSIONS_REPOSITORY: BharatCode-ai/bharatcode-studio
+  GH_REPO_PATH: Sreeju7733/bharatcode-studio
+  ORG_NAME: Sreeju7733
+  VERSIONS_REPOSITORY: Sreeju7733/bharatcode-studio
   VSCODE_QUALITY: stable
 
 jobs:

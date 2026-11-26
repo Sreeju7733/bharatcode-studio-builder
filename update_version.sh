@@ -183,7 +183,7 @@ updateLatestVersion() {
 
 # Rester dans le clone versions : VERSION_PATH = stable/… sous ce dépôt ; assets = ${BUILDER_ROOT}/assets
 # One manifest per platform, at the path the app reads: <quality>/<os>-<arch>[-user|-archive]/latest.json
-# (createUpdateURL and bharatcode-studioUpdate.ts in BharatCode-ai/bharatcode-studio's src/vs/platform/update/). It always describes the latest
+# (createUpdateURL and bharatcode-studioUpdate.ts in Sreeju7733/bharatcode-studio's src/vs/platform/update/). It always describes the latest
 # release; the app only takes it when it is a newer one than its own.
 if [[ "${OS_NAME}" == "osx" ]]; then
   # Electron's autoUpdater (Squirrel.Mac) installs the signed app in this zip

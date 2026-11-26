@@ -9,7 +9,7 @@ fi
 APP_NAME="${APP_NAME:-Void}"
 APP_NAME_LC="$( echo "${APP_NAME}" | awk '{print tolower($0)}' )"
 BINARY_NAME="${BINARY_NAME:-bharatcode-studio}"
-GH_REPO_PATH="${GH_REPO_PATH:-BharatCode-ai/bharatcode-studio}"
+GH_REPO_PATH="${GH_REPO_PATH:-Sreeju7733/bharatcode-studio}"
 ORG_NAME="${ORG_NAME:-BharatCode-ai}"
 
 echo "---------- utils.sh -----------"

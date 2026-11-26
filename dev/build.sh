@@ -8,7 +8,7 @@
 export APP_NAME="Void"
 export BINARY_NAME="codium"
 export CI_BUILD="no"
-export GH_REPO_PATH="BharatCode-ai/bharatcode-studio"
+export GH_REPO_PATH="Sreeju7733/bharatcode-studio"
 export ORG_NAME="BharatCode-ai"
 export SHOULD_BUILD="yes"
 export SKIP_ASSETS="yes"

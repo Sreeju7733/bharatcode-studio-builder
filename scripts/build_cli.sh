@@ -7,12 +7,12 @@ cd cli
 export CARGO_NET_GIT_FETCH_WITH_CLI="true"
 export VSCODE_CLI_APP_NAME="$( echo "${APP_NAME}" | awk '{print tolower($0)}' )"
 export VSCODE_CLI_BINARY_NAME="$( node -p "require(\"../product.json\").serverApplicationName" )"
-  export VSCODE_CLI_UPDATE_ENDPOINT="https://raw.githubusercontent.com/BharatCode-ai/bharatcode-studio/versions/refs/heads/main" # BharatCode Studio
+  export VSCODE_CLI_UPDATE_ENDPOINT="https://raw.githubusercontent.com/Sreeju7733/bharatcode-studio/versions/refs/heads/main" # BharatCode Studio
 
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
   export VSCODE_CLI_DOWNLOAD_ENDPOINT="https://github.com/voideditor/void-insiders/releases"
 else
-  export VSCODE_CLI_DOWNLOAD_ENDPOINT="https://github.com/BharatCode-ai/bharatcode-studio/releases" # BharatCode Studio
+  export VSCODE_CLI_DOWNLOAD_ENDPOINT="https://github.com/Sreeju7733/bharatcode-studio/releases" # BharatCode Studio
 fi
 
 TUNNEL_APPLICATION_NAME="$( node -p "require(\"../product.json\").tunnelApplicationName" )"

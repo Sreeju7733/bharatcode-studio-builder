@@ -1,16 +1,16 @@
 {
-  "version": "1.0.0",
+  "version": "1.141.0-2.0.1",
   "description": "Cross-platform AI code editor powered by BharatCode",
   "homepage": "https://bharatcode.ai",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/v1.0.0/BharatCode-Studio-win32-x64-1.0.0.zip",
-      "hash": "SKIP"
+      "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-win32-x64-1.141.0-2.0.1.zip",
+      "hash": "a81245ca613312b88139bf81fd91346c288570367419a1b8b45207da687e9998"
     },
     "arm64": {
-      "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/v1.0.0/BharatCode-Studio-win32-arm64-1.0.0.zip",
-      "hash": "SKIP"
+      "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-win32-arm64-1.141.0-2.0.1.zip",
+      "hash": "3f92ea38ee3488f5e9704c44e31e0ba0d3167bd0d3875577a1cfa46b7217c197"
     }
   },
   "bin": "bin\\bharatcode-studio.cmd",
@@ -26,10 +26,10 @@
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/v$version/BharatCode-Studio-win32-x64-$version.zip"
+        "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/$version/BharatCode.Studio-win32-x64-$version.zip"
       },
       "arm64": {
-        "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/v$version/BharatCode-Studio-win32-arm64-$version.zip"
+        "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/$version/BharatCode.Studio-win32-arm64-$version.zip"
       }
     }
   }

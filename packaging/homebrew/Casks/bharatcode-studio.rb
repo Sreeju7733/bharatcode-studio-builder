@@ -1,13 +1,14 @@
 cask "bharatcode-studio" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.0.0"
+  version "2.0.1"
+  vscode_version = "1.141.0"
 
   on_macos do
-    sha256 arm:   :no_check,
-           intel: :no_check
+    sha256 arm:   "30dd3453b486a5c1760e759f2bba42d0c266161c53957ee6477e2adb21169d9c",
+           intel: "150de241ce39d88c969b82d713dea8c3bfe7640772238b7c87608acec184bd1d"
 
-    url "https://github.com/Sreeju7733/bharatcode-studio/releases/download/v#{version}/BharatCode-Studio-darwin-#{arch}-#{version}.dmg"
+    url "https://github.com/Sreeju7733/bharatcode-studio/releases/download/#{vscode_version}-#{version}/BharatCode.Studio-#{version}-#{arch}.dmg"
     name "BharatCode Studio"
     desc "Cross-platform AI code editor powered by BharatCode"
     homepage "https://bharatcode.ai"
@@ -27,10 +28,10 @@ cask "bharatcode-studio" do
   end
 
   on_linux do
-    sha256 arm:   :no_check,
+    sha256 arm:   "5382f63fedf86944f7e1556952c82c797bc3262d3b03cfb67f8bde1ff4355605",
            intel: :no_check
 
-    url "https://github.com/Sreeju7733/bharatcode-studio/releases/download/v#{version}/bharatcode-studio-linux-#{arch}-#{version}.tar.gz"
+    url "https://github.com/Sreeju7733/bharatcode-studio/releases/download/#{vscode_version}-#{version}/BharatCode.Studio-linux-#{arch}-#{vscode_version}-#{version}.tar.gz"
     name "BharatCode Studio"
     desc "Cross-platform AI code editor powered by BharatCode"
     homepage "https://bharatcode.ai"

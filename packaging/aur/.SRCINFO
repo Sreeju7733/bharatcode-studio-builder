@@ -1,6 +1,6 @@
 pkgbase = bharatcode-studio-bin
 	pkgdesc = AI code editor powered by BharatCode (binary release)
-	pkgver = 1.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/Sreeju7733/bharatcode-studio
 	arch = x86_64
@@ -35,10 +35,10 @@ pkgbase = bharatcode-studio-bin
 	conflicts = bharatcode-studio
 	options = !strip
 	source = bharatcode-studio.desktop
-	source_x86_64 = https://github.com/Sreeju7733/bharatcode-studio/releases/download/v1.0.0/bharatcode-studio-linux-x64-1.0.0.tar.gz
-	source_aarch64 = https://github.com/Sreeju7733/bharatcode-studio/releases/download/v1.0.0/bharatcode-studio-linux-arm64-1.0.0.tar.gz
+	source_x86_64 = https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-linux-x64-1.141.0-2.0.1.tar.gz
+	source_aarch64 = https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-linux-arm64-1.141.0-2.0.1.tar.gz
 	sha256sums = SKIP
 	sha256sums_x86_64 = SKIP
-	sha256sums_aarch64 = SKIP
+	sha256sums_aarch64 = 5382f63fedf86944f7e1556952c82c797bc3262d3b03cfb67f8bde1ff4355605
 
 pkgname = bharatcode-studio-bin

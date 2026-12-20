@@ -1,7 +1,8 @@
 # Maintainer: BharatCode <support@bharatcode.ai>
 
 pkgname=bharatcode-studio-bin
-pkgver=1.0.0
+pkgver=2.0.1
+_vscodever=1.141.0
 pkgrel=1
 pkgdesc="AI code editor powered by BharatCode (binary release)"
 arch=('x86_64' 'aarch64')
@@ -41,12 +42,12 @@ conflicts=('bharatcode-studio')
 options=('!strip')
 
 _repo="Sreeju7733/bharatcode-studio"
-source_x86_64=("https://github.com/${_repo}/releases/download/v${pkgver}/bharatcode-studio-linux-x64-${pkgver}.tar.gz")
-source_aarch64=("https://github.com/${_repo}/releases/download/v${pkgver}/bharatcode-studio-linux-arm64-${pkgver}.tar.gz")
+source_x86_64=("https://github.com/${_repo}/releases/download/${_vscodever}-${pkgver}/BharatCode.Studio-linux-x64-${_vscodever}-${pkgver}.tar.gz")
+source_aarch64=("https://github.com/${_repo}/releases/download/${_vscodever}-${pkgver}/BharatCode.Studio-linux-arm64-${_vscodever}-${pkgver}.tar.gz")
 source=("bharatcode-studio.desktop")
 sha256sums=('SKIP')
 sha256sums_x86_64=('SKIP')
-sha256sums_aarch64=('SKIP')
+sha256sums_aarch64=('5382f63fedf86944f7e1556952c82c797bc3262d3b03cfb67f8bde1ff4355605')
 
 package() {
     install -d -m 755 "${pkgdir}/opt/bharatcode-studio"

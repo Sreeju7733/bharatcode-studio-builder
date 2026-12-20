@@ -1,6 +1,6 @@
 # Created using wingetcreate
 PackageIdentifier: BharatCode.BharatCodeStudio
-PackageVersion: 1.0.0
+PackageVersion: 2.0.1
 PackageName: BharatCode Studio
 Publisher: BharatCode
 PublisherUrl: https://bharatcode.ai
@@ -23,12 +23,12 @@ Installers:
   - Architecture: x64
     InstallerType: inno
     Scope: user
-    InstallerUrl: https://github.com/Sreeju7733/bharatcode-studio/releases/download/v1.0.0/BharatCode-Studio-User-Setup-x64-1.0.0.exe
-    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+    InstallerUrl: https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.StudioUserSetup-x64-1.141.0-2.0.1.exe
+    InstallerSha256: 3B0E07E9896A692FDF6547BD0C26CF2F1E7783077FCFE35ACF90D8F8F29D3D51
     UpgradeBehavior: install
   - Architecture: arm64
     InstallerType: inno
     Scope: user
-    InstallerUrl: https://github.com/Sreeju7733/bharatcode-studio/releases/download/v1.0.0/BharatCode-Studio-User-Setup-arm64-1.0.0.exe
-    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+    InstallerUrl: https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.StudioUserSetup-arm64-1.141.0-2.0.1.exe
+    InstallerSha256: 52039DD1E01E4F8D7670EC9761C45BA43345DB84DECDA214B09894A9232B488B
     UpgradeBehavior: install

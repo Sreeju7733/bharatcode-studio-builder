@@ -5,7 +5,7 @@ pkgver=1.0.0
 pkgrel=1
 pkgdesc="AI code editor powered by BharatCode (binary release)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/BharatCode-ai/bharatcode-studio"
+url="https://github.com/Sreeju7733/bharatcode-studio"
 license=('MIT')
 depends=(
     'alsa-lib'
@@ -40,7 +40,7 @@ provides=('bharatcode-studio')
 conflicts=('bharatcode-studio')
 options=('!strip')
 
-_repo="BharatCode-ai/bharatcode-studio"
+_repo="Sreeju7733/bharatcode-studio"
 source_x86_64=("https://github.com/${_repo}/releases/download/v${pkgver}/bharatcode-studio-linux-x64-${pkgver}.tar.gz")
 source_aarch64=("https://github.com/${_repo}/releases/download/v${pkgver}/bharatcode-studio-linux-arm64-${pkgver}.tar.gz")
 source=("bharatcode-studio.desktop")

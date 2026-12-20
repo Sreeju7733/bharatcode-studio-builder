@@ -25,6 +25,23 @@ if [[ "${VSCODE_ARCH}" == "x64" ]]; then
 
   ./pkg2appimage.AppImage --appimage-extract && mv ./squashfs-root ./pkg2appimage.AppDir
 
+  # pkg2appimage's rootfs bundles old libraries (glib 2.56, libselinux, ...) in
+  # usr/lib and usr/lib/x86_64-linux-gnu, and its AppRun prepends those dirs to
+  # LD_LIBRARY_PATH for the whole build. Every host tool pkg2appimage invokes
+  # (find, sed, glib-compile-schemas, ...) then loads them: on Ubuntu 24.04
+  # runners glib-compile-schemas (glib 2.84) dies with
+  # "undefined symbol: g_string_free_and_steal" (glib >= 2.76), and find/sed
+  # print "no version information available" warnings from the old libselinux.
+  # The bundled dpkg-deb/desktop-file-validate that pkg2appimage actually runs
+  # still resolve against the runner's libraries (glibc/glib are
+  # backwards-compatible), so drop the shadowing copies.
+  rm -rf pkg2appimage.AppDir/usr/lib/x86_64-linux-gnu
+  rm -f pkg2appimage.AppDir/usr/lib/libglib-2.0.so* \
+        pkg2appimage.AppDir/usr/lib/libgio-2.0.so* \
+        pkg2appimage.AppDir/usr/lib/libgobject-2.0.so* \
+        pkg2appimage.AppDir/usr/lib/libgmodule-2.0.so* \
+        pkg2appimage.AppDir/usr/lib/libgthread-2.0.so*
+
   # add update's url
   sed -i 's/generate_type2_appimage/generate_type2_appimage -u "gh-releases-zsync|Sreeju7733|bharatcode-studio|latest|*.AppImage.zsync"/' pkg2appimage.AppDir/AppRun
 

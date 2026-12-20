@@ -36,16 +36,19 @@ cd "${REPOSITORY_NAME}"
 git config user.email "$( echo "${GITHUB_USERNAME}" | awk '{print tolower($0)}' )-ci@not-real.com"
 git config user.name "${GITHUB_USERNAME} CI"
 
+# The versions repo uses its default branch (Sreeju7733/bharatcode-studio: main); never assume master
+VERSIONS_BRANCH="${VERSIONS_BRANCH:-$( git symbolic-ref --short HEAD )}"
+
 # a release build may have pushed to the versions repo meanwhile: rebase onto it and retry
-push_master() {
+push_versions() {
   local i
   for i in {1..5}; do
-    if git push origin master --quiet; then
+    if git push origin "${VERSIONS_BRANCH}" --quiet; then
       return 0
     fi
-    echo "Push failed (attempt ${i}), rebasing onto origin/master..."
+    echo "Push failed (attempt ${i}), rebasing onto origin/${VERSIONS_BRANCH}..."
     sleep $(( 5 * i ))
-    git pull --rebase origin master
+    git pull --rebase origin "${VERSIONS_BRANCH}"
   done
   echo "Could not push to ${VERSIONS_REPOSITORY}" >&2
   return 1
@@ -60,5 +63,5 @@ echo "${RELEASE_VERSION}" > VERSION
 git add VERSION
 git commit -m "chore(release): set VERSION to ${RELEASE_VERSION}" --quiet || echo "VERSION already up to date"
 
-push_master
+push_versions
 echo "Published ${RELEASE_VERSION} and its update manifests"

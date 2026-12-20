@@ -38,7 +38,7 @@ pkgbase = bharatcode-studio-bin
 	source_x86_64 = https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-linux-x64-1.141.0-2.0.1.tar.gz
 	source_aarch64 = https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-linux-arm64-1.141.0-2.0.1.tar.gz
 	sha256sums = SKIP
-	sha256sums_x86_64 = SKIP
-	sha256sums_aarch64 = 5382f63fedf86944f7e1556952c82c797bc3262d3b03cfb67f8bde1ff4355605
+	sha256sums_x86_64 = a21e2ee72d77f2606048ce63f8220b8510097eb5ae6ccda3de3f835469ed1327
+	sha256sums_aarch64 = e69f9b322ed1691f1042318ab0b5482a86d9e79f444332e3169491f6a0f2c217
 
 pkgname = bharatcode-studio-bin

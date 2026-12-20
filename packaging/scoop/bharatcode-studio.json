@@ -6,11 +6,11 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-win32-x64-1.141.0-2.0.1.zip",
-      "hash": "a81245ca613312b88139bf81fd91346c288570367419a1b8b45207da687e9998"
+      "hash": "4b2d4fcac04b6fc7e1e3f909bb19966e6a7d994e5b7badddb9a62f80473ddd6b"
     },
     "arm64": {
       "url": "https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.Studio-win32-arm64-1.141.0-2.0.1.zip",
-      "hash": "3f92ea38ee3488f5e9704c44e31e0ba0d3167bd0d3875577a1cfa46b7217c197"
+      "hash": "5b281afd7d76dd6b5a45024c332c2fbb903733e12d1c059b4ff297d3e94b5480"
     }
   },
   "bin": "bin\\bharatcode-studio.cmd",

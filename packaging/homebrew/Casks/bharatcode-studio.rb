@@ -5,8 +5,8 @@ cask "bharatcode-studio" do
   vscode_version = "1.141.0"
 
   on_macos do
-    sha256 arm:   "30dd3453b486a5c1760e759f2bba42d0c266161c53957ee6477e2adb21169d9c",
-           intel: "150de241ce39d88c969b82d713dea8c3bfe7640772238b7c87608acec184bd1d"
+    sha256 arm:   "aa72beb83d2023b1f4e2e0948e7906594db92a6eb9de543bc5c55ea9658a35ff",
+           intel: "201b1522f3b2242228810e9b7c5958f244b3196ee6cfb3e4e679ff8b87838670"
 
     url "https://github.com/Sreeju7733/bharatcode-studio/releases/download/#{vscode_version}-#{version}/BharatCode.Studio-#{version}-#{arch}.dmg"
     name "BharatCode Studio"
@@ -28,8 +28,8 @@ cask "bharatcode-studio" do
   end
 
   on_linux do
-    sha256 arm:   "5382f63fedf86944f7e1556952c82c797bc3262d3b03cfb67f8bde1ff4355605",
-           intel: :no_check
+    sha256 arm:   "e69f9b322ed1691f1042318ab0b5482a86d9e79f444332e3169491f6a0f2c217",
+           intel: "a21e2ee72d77f2606048ce63f8220b8510097eb5ae6ccda3de3f835469ed1327"
 
     url "https://github.com/Sreeju7733/bharatcode-studio/releases/download/#{vscode_version}-#{version}/BharatCode.Studio-linux-#{arch}-#{vscode_version}-#{version}.tar.gz"
     name "BharatCode Studio"

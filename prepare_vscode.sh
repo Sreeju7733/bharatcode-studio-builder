@@ -168,7 +168,7 @@ setpath "product" "introductoryVideosUrl" "https://go.microsoft.com/fwlink/?link
 setpath "product" "keyboardShortcutsUrlLinux" "https://go.microsoft.com/fwlink/?linkid=832144"
 setpath "product" "keyboardShortcutsUrlMac" "https://go.microsoft.com/fwlink/?linkid=832143"
 setpath "product" "keyboardShortcutsUrlWin" "https://go.microsoft.com/fwlink/?linkid=832145"
-setpath "product" "licenseUrl" "https://github.com/${GH_REPO_PATH}/blob/master/LICENSE.txt"
+setpath "product" "licenseUrl" "https://github.com/${GH_REPO_PATH}/blob/main/LICENSE.txt"
 # setpath_json "product" "linkProtectionTrustedDomains" '["https://open-vsx.org"]'
 # setpath "product" "releaseNotesUrl" "https://go.microsoft.com/fwlink/?LinkID=533483#vscode"
 setpath "product" "reportIssueUrl" "https://github.com/${GH_REPO_PATH}/issues/new"
@@ -176,7 +176,9 @@ setpath "product" "requestFeatureUrl" "https://github.com/${GH_REPO_PATH}/issues
 setpath "product" "tipsAndTricksUrl" "https://go.microsoft.com/fwlink/?linkid=852118"
 
 if [[ "${DISABLE_UPDATE}" != "yes" ]]; then
-  setpath "product" "updateUrl" "https://raw.githubusercontent.com/${VERSIONS_REPOSITORY:-${GH_REPO_PATH}}/refs/heads/master"
+  # The versions repo's default branch (Sreeju7733/bharatcode-studio: main): the app reads
+  # <updateUrl>/<quality>/<platform>/latest.json from it (see kodiaUpdate.ts)
+  setpath "product" "updateUrl" "https://raw.githubusercontent.com/${VERSIONS_REPOSITORY:-${GH_REPO_PATH}}/refs/heads/main"
   setpath "product" "downloadUrl" "https://github.com/${ASSETS_REPOSITORY:-${GH_REPO_PATH}}/releases"
 fi
 

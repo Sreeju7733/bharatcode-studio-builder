@@ -224,22 +224,25 @@ if [[ ! -d "${REPO_ABSOLUTE_PATH}" ]]; then
 fi
 cd "${REPO_ABSOLUTE_PATH}" || { echo "'${REPO_ABSOLUTE_PATH}' dir not found"; exit 1; }
 
+# The versions repo uses its default branch (Sreeju7733/bharatcode-studio: main); never assume master
+VERSIONS_BRANCH="${VERSIONS_BRANCH:-$( git symbolic-ref --short HEAD )}"
+
 # Every platform and arch job pushes its own manifests at about the same time: rebase onto the others and retry
-push_master() {
+push_versions() {
   local i
   for i in {1..5}; do
-    if git push origin master --quiet; then
+    if git push origin "${VERSIONS_BRANCH}" --quiet; then
       return 0
     fi
-    echo "Push failed (attempt ${i}), rebasing onto origin/master..."
+    echo "Push failed (attempt ${i}), rebasing onto origin/${VERSIONS_BRANCH}..."
     sleep $(( 5 * i ))
-    git pull --rebase origin master
+    git pull --rebase origin "${VERSIONS_BRANCH}"
   done
   echo "Could not push to ${VERSIONS_REPOSITORY}" >&2
   return 1
 }
 
-git pull origin master
+git pull origin "${VERSIONS_BRANCH}"
 git add .
 
 CHANGES=$( git status --porcelain )
@@ -247,7 +250,7 @@ CHANGES=$( git status --porcelain )
 if [[ -n "${CHANGES}" ]]; then
   echo "Some changes have been found, pushing them"
   git commit -m "ci(release): update latest version manifests (build ${GITHUB_RUN_NUMBER})"
-  push_master
+  push_versions
 else
   echo "No changes"
 fi
@@ -259,5 +262,5 @@ if [[ "${WRITE_VERSION_FILE}" == "yes" ]]; then
   if ! git commit -m "chore(release): set VERSION to ${RELEASE_VERSION}" --quiet; then
     echo "No changes to VERSION file or already up to date."
   fi
-  push_master
+  push_versions
 fi

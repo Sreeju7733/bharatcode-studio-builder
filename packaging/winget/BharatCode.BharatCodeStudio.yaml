@@ -24,11 +24,11 @@ Installers:
     InstallerType: inno
     Scope: user
     InstallerUrl: https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.StudioUserSetup-x64-1.141.0-2.0.1.exe
-    InstallerSha256: 3B0E07E9896A692FDF6547BD0C26CF2F1E7783077FCFE35ACF90D8F8F29D3D51
+    InstallerSha256: C5577E779EA46B224B359296896A664058446560C7F7170C76F46AC8909493F1
     UpgradeBehavior: install
   - Architecture: arm64
     InstallerType: inno
     Scope: user
     InstallerUrl: https://github.com/Sreeju7733/bharatcode-studio/releases/download/1.141.0-2.0.1/BharatCode.StudioUserSetup-arm64-1.141.0-2.0.1.exe
-    InstallerSha256: 52039DD1E01E4F8D7670EC9761C45BA43345DB84DECDA214B09894A9232B488B
+    InstallerSha256: 13F8E0C104F1CCC566AFAADECC56BD0F34CD2F270CE01D366B692F496DD5FE85
     UpgradeBehavior: install

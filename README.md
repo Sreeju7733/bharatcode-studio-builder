@@ -1,37 +1,39 @@
 # BharatCode Studio Builder
 
-Fork de VSCodium qui compile les binaires BharatCode Studio (`.dmg`, `.zip`, etc.) via
-GitHub Actions, les publie sur [`bharatcode-studio/binaries`](https://github.com/bharatcode-studio/binaries/releases)
-et met à jour [`bharatcode-studio/versions`](https://github.com/bharatcode-studio/versions).
+Cross-platform CI builder (based on VSCodium) that compiles **BharatCode Studio** from [`Sreeju7733/bharatcode-studio`](https://github.com/Sreeju7733/bharatcode-studio) via GitHub Actions and publishes installers to [`Sreeju7733/bharatcode-studio/releases`](https://github.com/Sreeju7733/bharatcode-studio/releases).
 
-## Installation / build local
+## Build Targets
 
-Le chemin normal, c’est **GitHub Actions** (workflow `stable.yml`). Pour
-rejouer en local :
+Running `.github/workflows/stable.yml` compiles once (`vscode.tar.gz`) and builds all platforms in parallel:
+
+| Platform | Architectures | Formats |
+| :--- | :--- | :--- |
+| **Windows** | `x64`, `arm64` | `.exe` (User Setup), `.zip` (Portable) |
+| **macOS** | `x64`, `arm64` | `.dmg`, `.zip` |
+| **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.tar.gz`, `.AppImage` (`x64`) |
+| **Linux REH** | `x64`, `arm64` | Remote Extension Host `.tar.gz` |
+
+## Packaging Manifests
+
+- **Arch Linux (`pacman` / AUR):** [`packaging/aur/`](packaging/aur/) (`PKGBUILD`, `.SRCINFO`, `build-pacman-repo.sh`)
+- **Debian/Ubuntu (`apt`) & Fedora/RHEL (`dnf`/`yum`/`zypper`):** [`packaging/linux-repo/README.md`](packaging/linux-repo/README.md)
+- **macOS (`brew`):** [`packaging/homebrew/Casks/bharatcode-studio.rb`](packaging/homebrew/Casks/bharatcode-studio.rb)
+- **Windows (`winget` / `scoop`):** [`packaging/winget/`](packaging/winget/), [`packaging/scoop/`](packaging/scoop/)
+
+## Triggering a Release
+
+1. Add a GitHub Personal Access Token (`repo` scope) as the repository secret **`STRONGER_GITHUB_TOKEN`** in **Settings → Secrets and variables → Actions** (needed so the builder can publish releases to `Sreeju7733/bharatcode-studio`).
+2. Open **Actions → stable → Run workflow** (`main`).
+   - `push` builds and uploads **Artifacts** only (`SHOULD_DEPLOY=no`).
+   - `workflow_dispatch` (**Run workflow**) builds and publishes to **GitHub Releases** (`SHOULD_DEPLOY=yes`).
+
+## Local Build
 
 ```bash
 git clone https://github.com/Sreeju7733/bharatcode-studio-builder.git
 cd bharatcode-studio-builder
-nvm install   # Node 22.22.3, voir .nvmrc
+nvm install   # Node 22.22.3, see .nvmrc
 nvm use
 ```
 
-Les scripts d’entrée sont à la racine (`ci_check.sh`, `build.sh`, …).
-Détail : [`docs/SCRIPTS.md`](docs/SCRIPTS.md). Un build complet clone le
-dépôt BharatCode Studio et applique les patches VSCodium : prévoir du disque et du temps.
-
-Les fichiers `.patch` enlèvent la télémétrie et redirigent les mises à jour
-vers BharatCode Studio plutôt que VS Code.
-
-## Notes
-
-- For an extensive list of all the places we edited inside of this VSCodium fork, search "BharatCode Studio" and "bharatcode-studio". We also deleted some workflows we're not using in this VSCodium fork (insider-* and stable-spearhead).
-
-- **Orchestrateur unique** : `.github/workflows/stable.yml` enchaîne un job `check`, un job `compile` (une seule compilation des sources), puis lance en parallèle les builds macOS, Linux (app), Windows et Linux REH. Tous les jobs plateforme, macOS compris, partent de l’artefact `vscode.tar.gz` du job `compile` : ils n’installent que les modules natifs de leur OS/arch (mis en cache, voir `scripts/lib/node_modules_cache.sh`), assemblent l’app et construisent le CLI (cache Rust). Évitez d’ajouter d’autres workflows avec les mêmes `on:` pour ne pas refaire `compile` trois fois sur chaque push.
-
-- **Scripts shell** : points d’entrée à la racine (`ci_*.sh`, `build.sh`, …) ; bibliothèques et helpers dans [`scripts/`](scripts/) — voir [`docs/SCRIPTS.md`](docs/SCRIPTS.md).
-
-- If you want to build and compile BharatCode Studio yourself, you just need to fork this repo and run the GitHub Workflows. If you want to handle auto updates too, just search for caps-sensitive "BharatCode Studio" and "bharatcode-studio" and replace them with your own repo.
-
-## Rebasing
-- We often need to rebase `bharatcode-studio` and `bharatcode-studio-builder` onto `vscode` and `vscodium` to keep our build pipeline working when deprecations happen, but this is pretty easy. All the changes we made in `bharatcode-studio/` are commented with the caps-sensitive word "BharatCode Studio" (except our images, which need to be done manually), so rebasing just involves copying the `vscode/` repo and searching "BharatCode Studio" to re-make all our changes. The same exact thing holds for copying the `vscodium/` repo onto this repo and searching "BharatCode Studio" and "bharatcode-studio" to keep our changes. Just make sure the vscode and vscodium versions align.
+Entry-point scripts are at the repo root (`ci_check.sh`, `build.sh`, `prepare_assets.sh`, `release.sh`). See [`docs/SCRIPTS.md`](docs/SCRIPTS.md) for details.

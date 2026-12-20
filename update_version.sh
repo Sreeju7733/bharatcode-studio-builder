@@ -86,7 +86,12 @@ generateJson() {
   JSON_DATA="{}"
 
   # generate parts
-  url="${URL_BASE}/${ASSET_NAME}"
+  # The asset is uploaded by release.sh under its local name (with spaces, e.g. "BharatCode Studio-linux-x64-…"),
+  # but gh release upload stores it with spaces replaced by dots ("BharatCode.Studio-linux-x64-…"): the space form
+  # 404s on download. The url and the fallback download pattern must therefore use the dot form, while the local
+  # file and its .sha256 (written by prepare_assets.sh next to the space-named file) keep the space form.
+  local release_asset_name="${ASSET_NAME// /.}"
+  url="${URL_BASE}/${release_asset_name}"
   name="${RELEASE_VERSION}"
   version="${BUILD_SOURCEVERSION}"
   productVersion="$( transformVersion "${RELEASE_VERSION}" )"
@@ -95,12 +100,14 @@ generateJson() {
   local asset_path="${ASSETS_DIR}/${ASSET_NAME}"
 
   if [[ ! -f "${asset_path}" ]]; then
-    echo "Downloading asset '${ASSET_NAME}' from ${ASSETS_REPOSITORY}@${RELEASE_VERSION}"
+    echo "Downloading asset '${release_asset_name}' from ${ASSETS_REPOSITORY}@${RELEASE_VERSION}"
     mkdir -p "${ASSETS_DIR}"
     set +e
     gh release download --repo "${ASSETS_REPOSITORY}" "${RELEASE_VERSION}" \
-      --dir "${ASSETS_DIR}" --pattern "${ASSET_NAME}*"
+      --dir "${ASSETS_DIR}" --pattern "${release_asset_name}*"
     set -e
+    # The download lands under the dot-form name; link it to the space-form the checksums were written for
+    [[ -f "${ASSETS_DIR}/${release_asset_name}" && ! -f "${asset_path}" ]] && mv -f "${ASSETS_DIR}/${release_asset_name}" "${asset_path}"
   fi
 
   if [[ ! -f "${asset_path}" ]]; then
